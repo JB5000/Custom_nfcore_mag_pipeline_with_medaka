@@ -1,0 +1,3 @@
+2026-03-13 11:28:26,727 NanoLyse 1.2.0 started with arguments Namespace(logfile='NanoLyse.log', reference='GCA_000840245.1_ViralProj14204_genomic.fna.gz', summary_in=None, summary_out=None)
+2026-03-13 11:28:46,595 NanoLyse: removed 38 reads.
+2026-03-13 11:28:46,595 NanoLyse finished.

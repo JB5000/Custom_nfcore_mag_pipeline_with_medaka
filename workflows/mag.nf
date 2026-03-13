@@ -30,6 +30,7 @@ include { BINNING_PYDAMAGE                } from '../subworkflows/local/binning_
 //
 // MODULE: Installed directly from nf-core/modules
 //
+include { MEDAKA                          } from '../modules/nf-core/medaka/main'
 include { GUNZIP as GUNZIP_ASSEMBLYINPUT  } from '../modules/nf-core/gunzip'
 include { PRODIGAL                        } from '../modules/nf-core/prodigal/main'
 include { PROKKA                          } from '../modules/nf-core/prokka/main'
@@ -185,23 +186,47 @@ workflow MAG {
 
     if (!params.assembly_input) {
 
-        ASSEMBLY(
+        // Criamos uma "cópia" das reads longas sem consumir o canal principal
+        // O .tap cria um canal lateral chamado 'ch_long_reads_copy'
+        ch_long_reads_copy = channel.empty()
+        ch_long_reads_tap = ch_long_reads.tap { ch_long_reads_copy }
+
+        ASSEMBLY (
             ch_short_reads_assembly,
-            ch_long_reads,
+            ch_long_reads_tap
         )
         ch_versions = ch_versions.mix(ASSEMBLY.out.versions)
 
         ch_shortread_assemblies = ASSEMBLY.out.shortread_assemblies
-        ch_longread_assemblies = ASSEMBLY.out.longread_assemblies
+        
+        // --- LÓGICA DO MEDAKA ---
+        if (params.run_medaka) {
+            // Usamos a cópia que criámos no .tap
+            // Fazemos o join pelo ID para garantir que as reads certas vão para o assembly certo
+            ch_reads_for_medaka = ch_long_reads_copy.map { meta, reads -> [ meta.id, meta, reads ] }
+            ch_asm_for_medaka   = ASSEMBLY.out.longread_assemblies.map { meta, asm -> [ meta.id, meta, asm ] }
+
+            ch_for_medaka = ch_reads_for_medaka
+                .join(ch_asm_for_medaka)
+                .map { id, meta_reads, reads, meta_asm, asm -> [ meta_asm, reads, asm ] }
+            
+            MEDAKA ( ch_for_medaka )
+            
+            ch_longread_assemblies = MEDAKA.out.assembly
+            ch_versions = ch_versions.mix(MEDAKA.out.versions)
+        } else {
+            ch_longread_assemblies = ASSEMBLY.out.longread_assemblies
+        }
+        // -------------------------
 
         ch_assemblies = ch_shortread_assemblies.mix(ch_longread_assemblies)
     }
     else {
+        // Bloco para input de assembly externo (mantém-se igual ao original)
         ch_assemblies_split = ch_input_assemblies.branch { _meta, assembly ->
             gzipped: assembly.getExtension() == "gz"
             ungzip: true
         }
-
         GUNZIP_ASSEMBLYINPUT(ch_assemblies_split.gzipped)
         ch_versions = ch_versions.mix(GUNZIP_ASSEMBLYINPUT.out.versions)
 
@@ -211,8 +236,9 @@ workflow MAG {
         ch_longread_assemblies = ch_assemblies.filter { meta, _contigs -> meta.assembler.toUpperCase() in ['FLYE', 'METAMDBG'] }
     }
 
+    // O QUAST deve estar aqui, fora dos blocos if/else acima
     if (!params.skip_quast) {
-        QUAST(ch_assemblies)
+        QUAST ( ch_assemblies )
         ch_versions = ch_versions.mix(QUAST.out.versions)
     }
 

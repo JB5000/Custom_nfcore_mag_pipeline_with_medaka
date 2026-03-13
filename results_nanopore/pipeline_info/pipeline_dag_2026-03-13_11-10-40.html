@@ -1,0 +1,717 @@
+<!--
+  ~ Copyright 2013-2024, Seqera Labs
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<html>
+<head>
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1">
+</head>
+<body>
+<pre class="mermaid" style="text-align: center;">
+%%{
+  init: {
+    'theme': 'base',
+    'themeVariables': {
+      'primaryColor': '#B6ECE2',
+      'primaryTextColor': '#160F26',
+      'primaryBorderColor': '#065647',
+      'lineColor': '#545555',
+      'clusterBkg': '#BABCBD22',
+      'clusterBorder': '#DDDEDE',
+      'fontFamily': 'arial'
+    }
+  }
+}%%
+flowchart TB
+    subgraph " "
+    v2["Channel.fromList"]
+    v19["Channel.fromPath"]
+    v34["discard_trimmed_pass"]
+    v35["save_trimmed_fail"]
+    v36["save_merged"]
+    v53["ch_phix_db_file"]
+    v88["custom_adapters"]
+    v92["ch_lambda_db"]
+    v112["bam_format"]
+    v113["bam_index_extension"]
+    v114["cigar_paf_format"]
+    v115["cigar_bam"]
+    v165["yml"]
+    v166["hmm"]
+    v193["yml"]
+    v194["hmm"]
+    v238["output_format"]
+    v269["bam_format"]
+    v270["bam_index_extension"]
+    v271["cigar_paf_format"]
+    v272["cigar_bam"]
+    v405[" "]
+    v409["mode"]
+    v410["lineage"]
+    v411["config_file"]
+    v412["clean_intermediates"]
+    v431["mode"]
+    v432["out_format"]
+    v433["skip_input_format_check"]
+    v469["proteins"]
+    v470["prodigal_tf"]
+    v484[" "]
+    v494["Channel.of"]
+    v498["Channel.fromPath"]
+    v500["Channel.fromPath"]
+    v501["ch_workflow_summary"]
+    v505["ch_methods_description"]
+    v527["replace_names"]
+    v528["sample_names"]
+    end
+    subgraph " "
+    v7[" "]
+    v14[" "]
+    v30[" "]
+    v38[" "]
+    v39[" "]
+    v40[" "]
+    v41[" "]
+    v50[" "]
+    v60[" "]
+    v64[" "]
+    v84[" "]
+    v85[" "]
+    v86[" "]
+    v94[" "]
+    v111[" "]
+    v117[" "]
+    v118[" "]
+    v119[" "]
+    v124[" "]
+    v125[" "]
+    v134[" "]
+    v135[" "]
+    v136[" "]
+    v168[" "]
+    v169[" "]
+    v170[" "]
+    v171[" "]
+    v172[" "]
+    v173[" "]
+    v178[" "]
+    v179[" "]
+    v180[" "]
+    v181[" "]
+    v182[" "]
+    v196[" "]
+    v197[" "]
+    v198[" "]
+    v199[" "]
+    v200[" "]
+    v201[" "]
+    v210[" "]
+    v211[" "]
+    v212[" "]
+    v213[" "]
+    v214[" "]
+    v220[" "]
+    v236[" "]
+    v240[" "]
+    v241[" "]
+    v242[" "]
+    v243[" "]
+    v262[" "]
+    v274[" "]
+    v275[" "]
+    v304[" "]
+    v305[" "]
+    v306[" "]
+    v307[" "]
+    v313[" "]
+    v314[" "]
+    v315[" "]
+    v316[" "]
+    v317[" "]
+    v318[" "]
+    v319[" "]
+    v326["bins_gz"]
+    v344[" "]
+    v345[" "]
+    v378[" "]
+    v390["ch_allcontig2binmap"]
+    v395["ch_input_bins_for_qc"]
+    v414[" "]
+    v415[" "]
+    v416[" "]
+    v417[" "]
+    v418[" "]
+    v419[" "]
+    v420[" "]
+    v421[" "]
+    v422[" "]
+    v423[" "]
+    v424[" "]
+    v425[" "]
+    v435[" "]
+    v441["ch_bin_qc_summary"]
+    v464[" "]
+    v472[" "]
+    v473[" "]
+    v474[" "]
+    v475[" "]
+    v476[" "]
+    v477[" "]
+    v478[" "]
+    v479[" "]
+    v480[" "]
+    v481[" "]
+    v482[" "]
+    v530[" "]
+    v531[" "]
+    v532[" "]
+    v535[" "]
+    end
+    subgraph "NFCORE_MAG [NFCORE_MAG]"
+    subgraph "NFCORE_MAG:MAG [MAG]"
+    subgraph "NFCORE_MAG:MAG:SHORTREAD_PREPROCESSING [SHORTREAD_PREPROCESSING]"
+    v29(["FASTQC_RAW"])
+    v37(["FASTP"])
+    v47(["BOWTIE2_HOST_REMOVAL_BUILD"])
+    v49(["BOWTIE2_HOST_REMOVAL_ALIGN"])
+    v57(["BOWTIE2_PHIX_REMOVAL_BUILD"])
+    v59(["BOWTIE2_PHIX_REMOVAL_ALIGN"])
+    v63(["FASTQC_TRIMMED"])
+    v71(["CAT_FASTQ"])
+    v31(( ))
+    v32(( ))
+    v33(( ))
+    v44(( ))
+    v54(( ))
+    v67(( ))
+    end
+    subgraph "NFCORE_MAG:MAG:LONGREAD_PREPROCESSING [LONGREAD_PREPROCESSING]"
+    v83(["NANOPLOT_RAW"])
+    v89(["PORECHOP_ABI"])
+    v93(["NANOLYSE"])
+    v101(["FILTLONG"])
+    subgraph "NFCORE_MAG:MAG:LONGREAD_PREPROCESSING:LONGREAD_HOSTREMOVAL [LONGREAD_HOSTREMOVAL]"
+    v110(["MINIMAP2_HOST_INDEX"])
+    v116(["MINIMAP2_HOST_ALIGN"])
+    v121(["SAMTOOLS_HOSTREMOVED_UNMAPPED"])
+    v123(["SAMTOOLS_HOSTREMOVED_INDEX"])
+    v128(["SAMTOOLS_HOSTREMOVED_STATS"])
+    v106(( ))
+    v120(( ))
+    v122(( ))
+    v127(( ))
+    v130(( ))
+    end
+    v133(["NANOPLOT_FILTERED"])
+    v142(["CAT_FASTQ_LONGREADS"])
+    v87(( ))
+    v91(( ))
+    v96(( ))
+    v138(( ))
+    end
+    subgraph "NFCORE_MAG:MAG:ASSEMBLY [ASSEMBLY]"
+    v156(["POOL_LONG_READS"])
+    subgraph "NFCORE_MAG:MAG:ASSEMBLY:SHORTREAD_ASSEMBLY [SHORTREAD_ASSEMBLY]"
+    v167(["METASPADES"])
+    v177(["MEGAHIT"])
+    v164(( ))
+    v174(( ))
+    v175(( ))
+    end
+    subgraph "NFCORE_MAG:MAG:ASSEMBLY:HYBRID_ASSEMBLY [HYBRID_ASSEMBLY]"
+    v195(["METASPADESHYBRID"])
+    v189(( ))
+    v202(( ))
+    v203(( ))
+    end
+    subgraph "NFCORE_MAG:MAG:ASSEMBLY:LONGREAD_ASSEMBLY [LONGREAD_ASSEMBLY]"
+    v209(["FLYE"])
+    v219(["METAMDBG_ASM"])
+    v208(( ))
+    v215(( ))
+    v216(( ))
+    v218(( ))
+    end
+    v226(["GUNZIP_SHORTREAD_ASSEMBLIES"])
+    v228(["GUNZIP_LONGREAD_ASSEMBLIES"])
+    v151(( ))
+    v157(( ))
+    v225(( ))
+    end
+    v232(["MEDAKA"])
+    v235(["QUAST"])
+    v239(["PRODIGAL"])
+    subgraph "NFCORE_MAG:MAG:BINNING_PREPARATION [BINNING_PREPARATION]"
+    subgraph "NFCORE_MAG:MAG:BINNING_PREPARATION:SHORTREAD_BINNING_PREPARATION [SHORTREAD_BINNING_PREPARATION]"
+    v248(["BOWTIE2_ASSEMBLY_BUILD"])
+    v254(["BOWTIE2_ASSEMBLY_ALIGN"])
+    v249(( ))
+    v250(( ))
+    v256(( ))
+    v258(( ))
+    end
+    subgraph "NFCORE_MAG:MAG:BINNING_PREPARATION:LONGREAD_BINNING_PREPARATION [LONGREAD_BINNING_PREPARATION]"
+    v261(["MINIMAP2_ASSEMBLY_INDEX"])
+    v273(["MINIMAP2_ASSEMBLY_ALIGN"])
+    v263(( ))
+    v276(( ))
+    end
+    v259(( ))
+    v282(( ))
+    v283(( ))
+    end
+    subgraph "NFCORE_MAG:MAG:BINNING [BINNING]"
+    v289(["METABAT2_JGISUMMARIZEBAMCONTIGDEPTHS_LONGREAD"])
+    v291(["METABAT2_JGISUMMARIZEBAMCONTIGDEPTHS_SHORTREAD"])
+    v298(["CONVERT_DEPTHS"])
+    v303(["METABAT2_METABAT2"])
+    v312(["MAXBIN2"])
+    v321(["ADJUST_MAXBIN2_EXT"])
+    v330(["SEQKIT_STATS"])
+    v343(["SPLIT_FASTA"])
+    v348(["GUNZIP_BINS"])
+    v351(["GUNZIP_UNBINS"])
+    v287(( ))
+    v290(( ))
+    v293(( ))
+    v300(( ))
+    v308(( ))
+    v310(( ))
+    v311(( ))
+    v347(( ))
+    v350(( ))
+    v353(( ))
+    end
+    subgraph "NFCORE_MAG:MAG:DEPTHS [DEPTHS]"
+    v372(["MAG_DEPTHS"])
+    v377(["MAG_DEPTHS_PLOT"])
+    v382(["MAG_DEPTHS_SUMMARY"])
+    v365(( ))
+    v373(( ))
+    v374(( ))
+    v375(( ))
+    v380(( ))
+    end
+    subgraph "NFCORE_MAG:MAG:BIN_QC [BIN_QC]"
+    v406(["BUSCO_UNTAR"])
+    v413(["BUSCO_BUSCO"])
+    v434(["CONCAT_BUSCO_TSV"])
+    v394(( ))
+    v407(( ))
+    v408(( ))
+    v426(( ))
+    v428(( ))
+    v436(( ))
+    v438(( ))
+    end
+    v447(["QUAST_BINS"])
+    v451(["QUAST_BINS_SUMMARY"])
+    v463(["BIN_SUMMARY"])
+    v471(["PROKKA"])
+    v529(["MULTIQC"])
+    v20(( ))
+    v77(( ))
+    v231(( ))
+    v234(( ))
+    v355(( ))
+    v360(( ))
+    v449(( ))
+    v456(( ))
+    v457(( ))
+    v458(( ))
+    v459(( ))
+    v460(( ))
+    v461(( ))
+    v462(( ))
+    v524(( ))
+    v525(( ))
+    v526(( ))
+    v533(( ))
+    end
+    end
+    subgraph "PIPELINE_INITIALISATION [PIPELINE_INITIALISATION]"
+    v3(( ))
+    end
+    subgraph "PIPELINE_COMPLETION [PIPELINE_COMPLETION]"
+    v534(( ))
+    end
+    v2 --> v3
+    v3 --> v7
+    v3 --> v14
+    v19 --> v20
+    v3 --> v29
+    v29 --> v30
+    v29 --> v31
+    v29 --> v32
+    v34 --> v37
+    v35 --> v37
+    v36 --> v37
+    v33 --> v37
+    v37 --> v41
+    v37 --> v40
+    v37 --> v39
+    v37 --> v38
+    v37 --> v49
+    v37 --> v31
+    v37 --> v32
+    v37 --> v44
+    v37 --> v54
+    v44 --> v47
+    v47 --> v49
+    v47 --> v31
+    v49 --> v59
+    v49 --> v50
+    v49 --> v31
+    v49 --> v32
+    v53 --> v54
+    v54 --> v57
+    v57 --> v59
+    v57 --> v31
+    v59 --> v63
+    v59 --> v60
+    v59 --> v31
+    v59 --> v32
+    v59 --> v67
+    v63 --> v64
+    v63 --> v31
+    v63 --> v32
+    v67 --> v71
+    v71 --> v31
+    v71 --> v67
+    v3 --> v83
+    v83 --> v86
+    v83 --> v85
+    v83 --> v84
+    v83 --> v87
+    v88 --> v89
+    v3 --> v89
+    v89 --> v93
+    v89 --> v87
+    v89 --> v91
+    v92 --> v93
+    v93 --> v94
+    v93 --> v87
+    v93 --> v96
+    v96 --> v101
+    v101 --> v116
+    v101 --> v87
+    v101 --> v91
+    v101 --> v106
+    v106 --> v110
+    v110 --> v116
+    v110 --> v111
+    v112 --> v116
+    v113 --> v116
+    v114 --> v116
+    v115 --> v116
+    v116 --> v119
+    v116 --> v118
+    v116 --> v117
+    v116 --> v123
+    v116 --> v120
+    v116 --> v127
+    v120 --> v121
+    v121 --> v133
+    v121 --> v122
+    v121 --> v138
+    v123 --> v125
+    v123 --> v124
+    v123 --> v122
+    v123 --> v127
+    v106 --> v128
+    v127 --> v128
+    v128 --> v122
+    v128 --> v130
+    v133 --> v136
+    v133 --> v135
+    v133 --> v134
+    v133 --> v87
+    v138 --> v142
+    v142 --> v87
+    v142 --> v138
+    v151 --> v156
+    v156 --> v157
+    v156 --> v189
+    v165 --> v167
+    v166 --> v167
+    v164 --> v167
+    v167 --> v173
+    v167 --> v172
+    v167 --> v171
+    v167 --> v170
+    v167 --> v169
+    v167 --> v168
+    v167 --> v174
+    v167 --> v175
+    v151 --> v177
+    v177 --> v182
+    v177 --> v181
+    v177 --> v180
+    v177 --> v179
+    v177 --> v178
+    v177 --> v174
+    v177 --> v175
+    v193 --> v195
+    v194 --> v195
+    v189 --> v195
+    v195 --> v201
+    v195 --> v200
+    v195 --> v199
+    v195 --> v198
+    v195 --> v197
+    v195 --> v196
+    v195 --> v202
+    v195 --> v203
+    v208 --> v209
+    v209 --> v214
+    v209 --> v213
+    v209 --> v212
+    v209 --> v211
+    v209 --> v210
+    v209 --> v215
+    v209 --> v216
+    v218 --> v219
+    v219 --> v220
+    v219 --> v215
+    v219 --> v216
+    v225 --> v226
+    v226 --> v248
+    v226 --> v157
+    v226 --> v234
+    v216 --> v228
+    v228 --> v157
+    v228 --> v231
+    v231 --> v232
+    v232 --> v261
+    v232 --> v77
+    v232 --> v234
+    v232 --> v276
+    v234 --> v235
+    v235 --> v236
+    v235 --> v77
+    v238 --> v239
+    v234 --> v239
+    v239 --> v243
+    v239 --> v242
+    v239 --> v241
+    v239 --> v240
+    v239 --> v77
+    v248 --> v249
+    v248 --> v250
+    v250 --> v254
+    v254 --> v249
+    v254 --> v256
+    v254 --> v258
+    v261 --> v262
+    v261 --> v263
+    v269 --> v273
+    v270 --> v273
+    v271 --> v273
+    v272 --> v273
+    v263 --> v273
+    v273 --> v275
+    v273 --> v274
+    v273 --> v276
+    v287 --> v289
+    v289 --> v290
+    v289 --> v293
+    v287 --> v291
+    v291 --> v290
+    v291 --> v293
+    v293 --> v298
+    v298 --> v290
+    v298 --> v300
+    v293 --> v303
+    v303 --> v307
+    v303 --> v306
+    v303 --> v305
+    v303 --> v304
+    v303 --> v308
+    v303 --> v310
+    v303 --> v311
+    v300 --> v312
+    v312 --> v321
+    v312 --> v319
+    v312 --> v318
+    v312 --> v317
+    v312 --> v316
+    v312 --> v315
+    v312 --> v314
+    v312 --> v313
+    v312 --> v290
+    v312 --> v311
+    v321 --> v290
+    v321 --> v308
+    v321 --> v310
+    v310 --> v326
+    v308 --> v330
+    v330 --> v290
+    v330 --> v308
+    v311 --> v343
+    v343 --> v345
+    v343 --> v344
+    v343 --> v290
+    v343 --> v347
+    v308 --> v348
+    v348 --> v290
+    v348 --> v350
+    v347 --> v351
+    v351 --> v290
+    v351 --> v353
+    v365 --> v372
+    v372 --> v373
+    v372 --> v375
+    v372 --> v380
+    v374 --> v377
+    v375 --> v377
+    v377 --> v378
+    v377 --> v373
+    v380 --> v382
+    v382 --> v463
+    v382 --> v373
+    v355 --> v390
+    v394 --> v395
+    v405 --> v406
+    v406 --> v407
+    v406 --> v408
+    v409 --> v413
+    v410 --> v413
+    v411 --> v413
+    v412 --> v413
+    v355 --> v413
+    v408 --> v413
+    v413 --> v425
+    v413 --> v424
+    v413 --> v423
+    v413 --> v422
+    v413 --> v421
+    v413 --> v420
+    v413 --> v419
+    v413 --> v418
+    v413 --> v417
+    v413 --> v416
+    v413 --> v415
+    v413 --> v414
+    v413 --> v426
+    v413 --> v428
+    v431 --> v434
+    v432 --> v434
+    v433 --> v434
+    v426 --> v434
+    v434 --> v435
+    v434 --> v436
+    v434 --> v438
+    v438 --> v441
+    v355 --> v447
+    v447 --> v77
+    v447 --> v449
+    v449 --> v451
+    v451 --> v77
+    v451 --> v456
+    v456 --> v463
+    v457 --> v463
+    v458 --> v463
+    v459 --> v463
+    v460 --> v463
+    v461 --> v463
+    v462 --> v463
+    v463 --> v464
+    v463 --> v77
+    v469 --> v471
+    v470 --> v471
+    v355 --> v471
+    v471 --> v482
+    v471 --> v481
+    v471 --> v480
+    v471 --> v479
+    v471 --> v478
+    v471 --> v477
+    v471 --> v476
+    v471 --> v475
+    v471 --> v474
+    v471 --> v473
+    v471 --> v472
+    v471 --> v77
+    v484 --> v77
+    v494 --> v77
+    v498 --> v524
+    v500 --> v526
+    v501 --> v77
+    v505 --> v77
+    v527 --> v529
+    v528 --> v529
+    v77 --> v529
+    v524 --> v529
+    v525 --> v529
+    v526 --> v529
+    v529 --> v532
+    v529 --> v531
+    v529 --> v530
+    v529 --> v533
+    v534 --> v535
+    v3 --> v33
+    v20 --> v44
+    v20 --> v106
+    v31 --> v77
+    v32 --> v77
+    v67 --> v96
+    v67 --> v151
+    v67 --> v164
+    v67 --> v189
+    v67 --> v250
+    v67 --> v360
+    v87 --> v77
+    v91 --> v77
+    v157 --> v77
+    v259 --> v77
+    v283 --> v77
+    v290 --> v77
+    v373 --> v77
+    v407 --> v77
+    v428 --> v77
+    v122 --> v87
+    v130 --> v91
+    v138 --> v151
+    v138 --> v208
+    v138 --> v218
+    v138 --> v231
+    v138 --> v263
+    v138 --> v360
+    v175 --> v157
+    v202 --> v157
+    v215 --> v157
+    v174 --> v225
+    v203 --> v225
+    v249 --> v259
+    v256 --> v282
+    v258 --> v283
+    v276 --> v282
+    v282 --> v287
+    v282 --> v293
+    v293 --> v365
+    v350 --> v355
+    v353 --> v355
+    v355 --> v365
+    v355 --> v394
+    v360 --> v374
+    v436 --> v459
+    v533 --> v534
+
+</pre>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, maxTextSize: Number.MAX_SAFE_INTEGER, maxEdges: Number.MAX_SAFE_INTEGER });
+</script>
+</body>
+</html>
