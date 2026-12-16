@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: "Custom_nfcore_mag_pipeline_with_medaka"
+message: "Please cite this repository as:"
+authors:
+  - family-names: "Bentes"
+    given-names: "João"
+abstract: "Custom nf-core/mag pipeline with long-read Medaka polishing. Documented changes over upstream nf-core/mag."
+repository-code: "https://github.com/JB5000/Custom_nfcore_mag_pipeline_with_medaka"
